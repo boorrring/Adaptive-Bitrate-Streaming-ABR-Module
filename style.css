@@ -1,0 +1,63 @@
+/* ─── Page-level styles (not part of the <abr-video> module) ────────── */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    overflow: hidden;
+}
+
+/* <abr-video> fills the entire viewport as a background.
+   The scale(1.15) crops out any baked-in letterbox bars (black bars encoded
+   into the video pixels, common in cinematic aspect ratio films).
+   If your video has no letterboxing, just remove the transform line. */
+abr-video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: scale(1.15);  /* zoom in ~15% to crop baked-in black bars */
+}
+
+/* ─── Volume button ──────────────────────────────────────────────────── */
+#volume-btn {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 10;
+
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#volume-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+#volume-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+    pointer-events: none;
+}
